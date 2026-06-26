@@ -1,0 +1,1251 @@
+
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dark: #9A7A2E;
+  --dark-bg: #0D0D0D;
+  --dark-card: #1A1A1A;
+  --dark-card2: #242424;
+  --dark-border: #2E2E2E;
+  --white: #F5F5F5;
+  --muted: #888;
+  --success: #4CAF50;
+  --danger: #E53935;
+  --font: 'Inter', var(--font-sans, sans-serif);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html { background: transparent; }
+#app {
+  font-family: var(--font);
+  background: var(--dark-bg);
+  min-height: 640px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--white);
+  max-width: 680px;
+  margin: 0 auto;
+}
+.screen { display: none; flex-direction: column; flex: 1; animation: fadeIn 0.25s ease; }
+.screen.active { display: flex; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Top bar */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 10px;
+  background: var(--dark-card);
+  border-bottom: 0.5px solid var(--dark-border);
+  flex-shrink: 0;
+}
+.topbar-title { font-size: 16px; font-weight: 500; }
+.topbar-back {
+  background: none; border: none; color: var(--gold); font-size: 22px; cursor: pointer;
+  width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+.topbar-icon { color: var(--gold); font-size: 20px; cursor: pointer; }
+.logo-text { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.logo-text span { color: var(--gold); }
+
+/* Bottom nav */
+.bottom-nav {
+  display: flex; background: var(--dark-card);
+  border-top: 0.5px solid var(--dark-border); flex-shrink: 0;
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 10px 4px; cursor: pointer; gap: 3px; border: none; background: none;
+  color: var(--muted); transition: color 0.15s;
+}
+.nav-item.active, .nav-item:hover { color: var(--gold); }
+.nav-item i { font-size: 20px; }
+.nav-item span { font-size: 10px; }
+
+/* Scroll area */
+.scroll { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.scroll::-webkit-scrollbar { width: 4px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--dark-border); border-radius: 2px; }
+
+/* Cards */
+.card {
+  background: var(--dark-card); border-radius: 12px;
+  border: 0.5px solid var(--dark-border); padding: 16px;
+}
+.card2 { background: var(--dark-card2); border-radius: 10px; padding: 12px; }
+
+/* Gold button */
+.btn-gold {
+  background: var(--gold); color: #000; font-weight: 600; font-size: 14px;
+  border: none; border-radius: 10px; padding: 13px 20px; cursor: pointer;
+  width: 100%; transition: background 0.15s; letter-spacing: 0.3px;
+}
+.btn-gold:hover { background: var(--gold-light); }
+.btn-outline {
+  background: none; color: var(--gold); font-weight: 500; font-size: 14px;
+  border: 1px solid var(--gold); border-radius: 10px; padding: 11px 20px; cursor: pointer;
+  width: 100%; transition: all 0.15s;
+}
+.btn-outline:hover { background: rgba(201,168,76,0.1); }
+.btn-sm {
+  background: var(--gold); color: #000; font-weight: 600; font-size: 12px;
+  border: none; border-radius: 8px; padding: 7px 14px; cursor: pointer;
+}
+.btn-danger-sm {
+  background: none; color: var(--danger); font-weight: 500; font-size: 12px;
+  border: 1px solid var(--danger); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+
+/* Input */
+.input-group { display: flex; flex-direction: column; gap: 6px; }
+.input-group label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.input-field {
+  background: var(--dark-card2); border: 0.5px solid var(--dark-border);
+  border-radius: 8px; padding: 11px 14px; color: var(--white); font-size: 14px; outline: none;
+}
+.input-field:focus { border-color: var(--gold); }
+
+/* Badges */
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px;
+  border-radius: 20px; letter-spacing: 0.2px;
+}
+.badge-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+.badge-success { background: rgba(76,175,80,0.15); color: var(--success); }
+.badge-danger { background: rgba(229,57,53,0.15); color: var(--danger); }
+.badge-muted { background: rgba(136,136,136,0.15); color: var(--muted); }
+
+/* Avatar */
+.avatar {
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 600; background: var(--gold-dark); color: #000; flex-shrink: 0;
+}
+
+/* Gold divider */
+.divider {
+  height: 0.5px; background: var(--dark-border); margin: 4px 0;
+}
+.divider-gold { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 8px 0; }
+
+/* Star */
+.stars { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+
+/* Row */
+.row { display: flex; align-items: center; gap: 10px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.col { display: flex; flex-direction: column; gap: 4px; }
+
+/* Sections */
+.section-title {
+  font-size: 13px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px;
+}
+
+/* Service card */
+.service-card {
+  background: var(--dark-card); border-radius: 12px;
+  border: 0.5px solid var(--dark-border); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.service-img {
+  height: 80px; background: linear-gradient(135deg, #1a1a1a 0%, #2a2417 100%);
+  display: flex; align-items: center; justify-content: center; font-size: 30px;
+}
+.service-info { padding: 10px 12px; }
+
+/* Timeline */
+.timeline-item {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-bottom: 0.5px solid var(--dark-border);
+}
+.timeline-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+  flex-shrink: 0; margin-top: 5px;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 6px; background: var(--dark-border); border-radius: 3px; overflow: hidden;
+}
+.progress-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.4s; }
+
+/* Selector */
+.selector-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.selector-chip {
+  padding: 7px 14px; border-radius: 20px; font-size: 13px; cursor: pointer;
+  border: 1px solid var(--dark-border); color: var(--muted); background: none; transition: all 0.15s;
+}
+.selector-chip.selected { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+/* Login hero */
+.login-hero {
+  background: var(--dark-card); flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 32px 20px 24px; gap: 6px; border-bottom: 0.5px solid var(--dark-border);
+}
+.logo-icon { font-size: 40px; margin-bottom: 4px; }
+.tagline { font-size: 13px; color: var(--muted); }
+
+/* Calendar */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; border-radius: 50%; cursor: pointer; transition: all 0.15s;
+}
+.cal-day.avail:hover { background: rgba(201,168,76,0.2); color: var(--gold); }
+.cal-day.selected { background: var(--gold); color: #000; font-weight: 700; }
+.cal-day.disabled { color: #333; cursor: default; }
+.cal-day.today { border: 1px solid var(--gold-dark); color: var(--gold); }
+.cal-header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; }
+.cal-header span { text-align: center; font-size: 11px; color: var(--muted); }
+
+/* Dashboard chart */
+.chart-bar {
+  flex: 1; background: var(--dark-border); border-radius: 4px 4px 0 0;
+  position: relative; display: flex; align-items: flex-end; justify-content: center;
+  cursor: default;
+}
+.chart-fill { width: 100%; background: var(--gold); border-radius: 4px 4px 0 0; }
+.chart-bars {
+  display: flex; gap: 6px; height: 80px; align-items: flex-end;
+}
+
+/* Raffle */
+.raffle-card {
+  background: linear-gradient(135deg, #1a1500 0%, var(--dark-card) 100%);
+  border: 1px solid var(--gold-dark); border-radius: 14px; padding: 20px;
+}
+
+/* Notification dot */
+.notif-dot {
+  width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+  position: absolute; top: 2px; right: 2px;
+}
+
+/* Tab bar (admin) */
+.tab-bar {
+  display: flex; gap: 0; border-bottom: 0.5px solid var(--dark-border);
+  padding: 0 16px; flex-shrink: 0; background: var(--dark-card);
+}
+.tab {
+  padding: 12px 14px; font-size: 13px; cursor: pointer; color: var(--muted);
+  border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.15s;
+}
+.tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Mode selector (login) */
+.mode-selector {
+  display: flex; background: var(--dark-card2); border-radius: 10px; padding: 3px; gap: 2px;
+}
+.mode-btn {
+  flex: 1; padding: 9px; border: none; border-radius: 8px; font-size: 13px;
+  font-weight: 500; cursor: pointer; transition: all 0.15s; background: none; color: var(--muted);
+}
+.mode-btn.active { background: var(--gold); color: #000; }
+
+/* Stat cards */
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.stat-card {
+  background: var(--dark-card2); border-radius: 10px; padding: 14px 12px;
+}
+.stat-val { font-size: 22px; font-weight: 700; color: var(--gold); }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Switch */
+.switch-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+.toggle {
+  width: 38px; height: 20px; background: var(--dark-border); border-radius: 10px;
+  position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+}
+.toggle.on { background: var(--gold); }
+.toggle-knob {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  background: white; border-radius: 50%; transition: left 0.2s;
+}
+.toggle.on .toggle-knob { left: 20px; }
+
+/* Loading spinner for raffle */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { animation: spin 1s linear infinite; display: inline-block; }
+
+/* Time slots */
+.time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.time-slot {
+  padding: 8px; text-align: center; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--dark-border); cursor: pointer; color: var(--muted); transition: all 0.15s;
+}
+.time-slot.avail:hover { border-color: var(--gold); color: var(--gold); }
+.time-slot.selected { background: var(--gold); color: #000; font-weight: 600; border-color: var(--gold); }
+.time-slot.busy { color: #333; border-color: #1e1e1e; cursor: not-allowed; text-decoration: line-through; }
+</style>
+
+<div id="app" role="main">
+  <h2 class="sr-only">Agenda Barber — protótipo interativo do aplicativo</h2>
+
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="s-login" class="screen active">
+    <div class="login-hero">
+      <div class="logo-icon">✂️</div>
+      <div class="logo-text"><span>AGENDA</span> BARBER</div>
+      <div class="tagline">Agende, cuide, estilo.</div>
+    </div>
+    <div class="scroll" style="gap:12px; padding-top:20px;">
+      <div class="mode-selector">
+        <button class="mode-btn active" onclick="setMode('cliente')">Cliente</button>
+        <button class="mode-btn" onclick="setMode('barbeiro')">Barbeiro</button>
+        <button class="mode-btn" onclick="setMode('admin')">Admin</button>
+      </div>
+      <div class="input-group">
+        <label>E-mail</label>
+        <input class="input-field" placeholder="seu@email.com" type="email">
+      </div>
+      <div class="input-group">
+        <label>Senha</label>
+        <input class="input-field" placeholder="••••••••" type="password">
+      </div>
+      <button class="btn-gold" onclick="doLogin()">Entrar</button>
+      <button class="btn-outline" onclick="goto('s-cadastro')">Criar conta</button>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn-outline" style="font-size:13px;padding:9px;" onclick="goto('s-home')">
+          <i class="ti ti-brand-google" aria-hidden="true"></i> Google
+        </button>
+        <button class="btn-outline" style="font-size:13px;padding:9px;" onclick="goto('s-home')">
+          <i class="ti ti-brand-apple" aria-hidden="true"></i> Apple
+        </button>
+      </div>
+      <div style="text-align:center;">
+        <a href="#" style="color:var(--gold);font-size:13px;" onclick="alert('E-mail de recuperação enviado!')">Esqueci minha senha</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CADASTRO ===== -->
+  <div id="s-cadastro" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-login')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Criar conta</div>
+      <div></div>
+    </div>
+    <div class="scroll" style="gap:11px;">
+      <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:8px 0 4px;">
+        <div class="avatar" style="width:72px;height:72px;font-size:28px;border:2px dashed var(--gold-dark);background:var(--dark-card2);cursor:pointer;" onclick="alert('Câmera / Galeria')">+</div>
+        <span style="font-size:12px;color:var(--muted);">Foto de perfil (opcional)</span>
+      </div>
+      <div class="input-group"><label>Nome completo</label><input class="input-field" placeholder="João da Silva"></div>
+      <div class="input-group"><label>CPF (opcional)</label><input class="input-field" placeholder="000.000.000-00"></div>
+      <div class="input-group"><label>Telefone</label><input class="input-field" placeholder="(31) 9 9999-9999"></div>
+      <div class="input-group"><label>E-mail</label><input class="input-field" placeholder="joao@email.com"></div>
+      <div class="input-group"><label>Senha</label><input class="input-field" type="password" placeholder="Mínimo 8 caracteres"></div>
+      <div class="input-group"><label>Confirmar senha</label><input class="input-field" type="password" placeholder="Repita a senha"></div>
+      <div style="display:flex;align-items:flex-start;gap:8px;padding:4px 0;">
+        <input type="checkbox" id="termos" style="margin-top:2px;accent-color:var(--gold);">
+        <label for="termos" style="font-size:13px;color:var(--muted);line-height:1.5;">Aceito os <a href="#" style="color:var(--gold);">termos de uso</a> e <a href="#" style="color:var(--gold);">política de privacidade</a></label>
+      </div>
+      <button class="btn-gold" onclick="goto('s-home')">Criar conta</button>
+    </div>
+  </div>
+
+  <!-- ===== HOME CLIENTE ===== -->
+  <div id="s-home" class="screen">
+    <div class="topbar">
+      <div class="logo-text" style="font-size:16px;"><span>AGENDA</span> BARBER</div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <i class="ti ti-bell topbar-icon" onclick="goto('s-notifs')" style="position:relative;" aria-label="Notificações">
+          <span class="notif-dot"></span>
+        </i>
+        <div class="avatar" style="width:32px;height:32px;font-size:13px;cursor:pointer;" onclick="goto('s-perfil')">JS</div>
+      </div>
+    </div>
+    <div class="scroll">
+      <!-- Saudação -->
+      <div class="card" style="background:linear-gradient(135deg,#1a1200,var(--dark-card));border-color:var(--gold-dark);">
+        <div class="row">
+          <div>
+            <div style="font-size:14px;color:var(--muted);">Olá, João 👋</div>
+            <div style="font-size:18px;font-weight:700;margin-top:2px;">Pronto para o visual?</div>
+          </div>
+          <button class="btn-sm" onclick="goto('s-agendar')">Agendar</button>
+        </div>
+      </div>
+
+      <!-- Próximo agendamento -->
+      <div>
+        <div class="section-title">Próximo agendamento</div>
+        <div class="card" style="margin-top:8px;">
+          <div class="row-between">
+            <div class="row">
+              <div class="avatar" style="width:44px;height:44px;font-size:16px;">MF</div>
+              <div class="col">
+                <div style="font-weight:600;font-size:15px;">Marcos Ferreira</div>
+                <div style="font-size:13px;color:var(--muted);">Corte + Barba</div>
+              </div>
+            </div>
+            <span class="badge badge-gold">Confirmado</span>
+          </div>
+          <div class="divider" style="margin:12px 0;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="card2" style="text-align:center;">
+              <div style="font-size:11px;color:var(--muted);">Data</div>
+              <div style="font-size:14px;font-weight:600;margin-top:2px;">27 Jun</div>
+            </div>
+            <div class="card2" style="text-align:center;">
+              <div style="font-size:11px;color:var(--muted);">Horário</div>
+              <div style="font-size:14px;font-weight:600;margin-top:2px;">14:30</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <button class="btn-outline" style="font-size:13px;padding:9px;" onclick="alert('Agendamento cancelado.')">Cancelar</button>
+            <button class="btn-gold" style="font-size:13px;padding:9px;" onclick="goto('s-remarcar')">Remarcar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promoção -->
+      <div>
+        <div class="section-title">Promoção da semana</div>
+        <div class="raffle-card" style="margin-top:8px;">
+          <div style="font-size:12px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1px;">🔥 Oferta especial</div>
+          <div style="font-size:18px;font-weight:700;margin:6px 0;">Corte + Barba</div>
+          <div style="display:flex;align-items:baseline;gap:6px;">
+            <span style="font-size:13px;color:var(--muted);text-decoration:line-through;">R$ 65,00</span>
+            <span style="font-size:24px;font-weight:700;color:var(--gold);">R$ 49,90</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:6px 0 12px;">Válido até 30/06 · Código: <strong style="color:var(--gold);">COMBO30</strong></div>
+          <button class="btn-sm" onclick="goto('s-agendar')">Aproveitar oferta</button>
+        </div>
+      </div>
+
+      <!-- Fidelidade -->
+      <div>
+        <div class="section-title">Programa de fidelidade</div>
+        <div class="card" style="margin-top:8px;">
+          <div class="row-between" style="margin-bottom:10px;">
+            <div>
+              <div style="font-size:22px;font-weight:700;color:var(--gold);">720 pts</div>
+              <div style="font-size:12px;color:var(--muted);">Faltam 280 pts para resgate</div>
+            </div>
+            <i class="ti ti-award" style="font-size:36px;color:var(--gold-dark);" aria-hidden="true"></i>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:72%"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:6px;">
+            <span style="font-size:11px;color:var(--muted);">0</span>
+            <span style="font-size:11px;color:var(--muted);">1.000 pts = Corte grátis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Serviços -->
+      <div>
+        <div class="section-title">Nossos serviços</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
+          <div class="service-card" onclick="goto('s-servico-detalhe')">
+            <div class="service-img">💈</div>
+            <div class="service-info">
+              <div style="font-size:13px;font-weight:600;">Corte Masculino</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">30 min · R$ 40</div>
+            </div>
+          </div>
+          <div class="service-card" onclick="goto('s-servico-detalhe')">
+            <div class="service-img">🪒</div>
+            <div class="service-info">
+              <div style="font-size:13px;font-weight:600;">Barba</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">25 min · R$ 30</div>
+            </div>
+          </div>
+          <div class="service-card" onclick="goto('s-servico-detalhe')">
+            <div class="service-img">✨</div>
+            <div class="service-info">
+              <div style="font-size:13px;font-weight:600;">Pigmentação</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">45 min · R$ 70</div>
+            </div>
+          </div>
+          <div class="service-card" onclick="goto('s-servico-detalhe')">
+            <div class="service-img">🌟</div>
+            <div class="service-info">
+              <div style="font-size:13px;font-weight:600;">Platinado</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">90 min · R$ 180</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sorteio -->
+      <div>
+        <div class="section-title">Sorteio ativo</div>
+        <div class="raffle-card" style="margin-top:8px;text-align:center;" onclick="goto('s-sorteio')">
+          <div style="font-size:30px;margin-bottom:8px;">🏆</div>
+          <div style="font-weight:700;font-size:16px;">Voucher R$ 50 + Kit Produtos</div>
+          <div style="font-size:12px;color:var(--muted);margin:6px 0;">Sorteio em 30/06/2026 · Você está participando!</div>
+          <div class="badge badge-gold" style="display:inline-block;">Ver detalhes</div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="goto('s-home')"><i class="ti ti-home"></i><span>Início</span></button>
+      <button class="nav-item" onclick="goto('s-agendar')"><i class="ti ti-calendar-plus"></i><span>Agendar</span></button>
+      <button class="nav-item" onclick="goto('s-historico')"><i class="ti ti-history"></i><span>Histórico</span></button>
+      <button class="nav-item" onclick="goto('s-sorteio')"><i class="ti ti-trophy"></i><span>Sorteio</span></button>
+      <button class="nav-item" onclick="goto('s-perfil')"><i class="ti ti-user"></i><span>Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ===== AGENDAR ===== -->
+  <div id="s-agendar" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Novo agendamento</div>
+      <div></div>
+    </div>
+    <div class="scroll">
+      <!-- Passo 1: Serviço -->
+      <div>
+        <div class="section-title">1 · Escolha o serviço</div>
+        <div class="selector-row" style="margin-top:8px;" id="srv-selector">
+          <button class="selector-chip selected" onclick="selectChip(this,'srv-selector')">Corte</button>
+          <button class="selector-chip" onclick="selectChip(this,'srv-selector')">Barba</button>
+          <button class="selector-chip" onclick="selectChip(this,'srv-selector')">Corte + Barba</button>
+          <button class="selector-chip" onclick="selectChip(this,'srv-selector')">Sobrancelha</button>
+          <button class="selector-chip" onclick="selectChip(this,'srv-selector')">Pigmentação</button>
+          <button class="selector-chip" onclick="selectChip(this,'srv-selector')">Hidratação</button>
+        </div>
+        <div class="card2" style="margin-top:10px;font-size:13px;color:var(--muted);">
+          Corte Masculino · 30 min · <span style="color:var(--gold);font-weight:600;">R$ 40,00</span>
+        </div>
+      </div>
+
+      <!-- Passo 2: Barbeiro -->
+      <div>
+        <div class="section-title">2 · Escolha o barbeiro</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;" id="barb-selector">
+          <div class="card" style="cursor:pointer;border-color:var(--gold);" onclick="selectBarber(this)">
+            <div class="row-between">
+              <div class="row">
+                <div class="avatar" style="width:44px;height:44px;font-size:16px;background:#5a3a1a;">MF</div>
+                <div class="col">
+                  <div style="font-weight:600;">Marcos Ferreira</div>
+                  <div class="stars">★★★★★ <span style="color:var(--muted);font-size:11px;">4.9 (127 avaliações)</span></div>
+                </div>
+              </div>
+              <i class="ti ti-heart-filled" style="color:var(--gold);" aria-hidden="true"></i>
+            </div>
+          </div>
+          <div class="card" style="cursor:pointer;" onclick="selectBarber(this)">
+            <div class="row-between">
+              <div class="row">
+                <div class="avatar" style="width:44px;height:44px;font-size:16px;background:#1a3a5a;">RL</div>
+                <div class="col">
+                  <div style="font-weight:600;">Rafael Lima</div>
+                  <div class="stars">★★★★☆ <span style="color:var(--muted);font-size:11px;">4.7 (89 avaliações)</span></div>
+                </div>
+              </div>
+              <i class="ti ti-heart" style="color:var(--muted);" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 3: Data -->
+      <div>
+        <div class="section-title">3 · Escolha a data — Junho 2026</div>
+        <div class="card" style="margin-top:8px;">
+          <div class="cal-header">
+            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="cal-grid" id="cal"></div>
+        </div>
+      </div>
+
+      <!-- Passo 4: Horário -->
+      <div>
+        <div class="section-title">4 · Escolha o horário</div>
+        <div class="time-grid" style="margin-top:8px;" id="time-selector">
+          <div class="time-slot busy">09:00</div>
+          <div class="time-slot avail" onclick="selTime(this)">09:30</div>
+          <div class="time-slot avail" onclick="selTime(this)">10:00</div>
+          <div class="time-slot busy">10:30</div>
+          <div class="time-slot avail" onclick="selTime(this)">11:00</div>
+          <div class="time-slot avail selected" onclick="selTime(this)">14:30</div>
+          <div class="time-slot avail" onclick="selTime(this)">15:00</div>
+          <div class="time-slot avail" onclick="selTime(this)">15:30</div>
+          <div class="time-slot busy">16:00</div>
+          <div class="time-slot avail" onclick="selTime(this)">16:30</div>
+          <div class="time-slot avail" onclick="selTime(this)">17:00</div>
+          <div class="time-slot avail" onclick="selTime(this)">17:30</div>
+        </div>
+      </div>
+
+      <!-- Pagamento -->
+      <div>
+        <div class="section-title">5 · Forma de pagamento</div>
+        <div class="selector-row" style="margin-top:8px;" id="pay-selector">
+          <button class="selector-chip selected" onclick="selectChip(this,'pay-selector')">💳 Cartão</button>
+          <button class="selector-chip" onclick="selectChip(this,'pay-selector')">PIX</button>
+          <button class="selector-chip" onclick="selectChip(this,'pay-selector')">Dinheiro</button>
+          <button class="selector-chip" onclick="selectChip(this,'pay-selector')">Na loja</button>
+        </div>
+      </div>
+
+      <!-- Cupom -->
+      <div class="card2">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Cupom de desconto</div>
+        <div style="display:flex;gap:8px;">
+          <input class="input-field" placeholder="Ex: COMBO30" style="flex:1;padding:9px 12px;">
+          <button class="btn-sm" onclick="alert('Cupom aplicado! -R$ 15,00')">Aplicar</button>
+        </div>
+      </div>
+
+      <!-- Resumo -->
+      <div class="card" style="border-color:var(--gold-dark);">
+        <div style="font-weight:600;margin-bottom:10px;">Resumo do agendamento</div>
+        <div class="col" style="gap:7px;font-size:13px;">
+          <div class="row-between"><span style="color:var(--muted);">Serviço</span><span>Corte Masculino</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Barbeiro</span><span>Marcos Ferreira</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Data</span><span>27/06/2026</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Horário</span><span>14:30</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Duração</span><span>30 min</span></div>
+          <div class="divider"></div>
+          <div class="row-between"><span style="color:var(--muted);">Subtotal</span><span>R$ 40,00</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Pontos ganhos</span><span style="color:var(--gold);">+40 pts</span></div>
+          <div class="row-between" style="font-size:16px;font-weight:700;"><span>Total</span><span style="color:var(--gold);">R$ 40,00</span></div>
+        </div>
+      </div>
+
+      <button class="btn-gold" onclick="goto('s-confirmado')">Confirmar agendamento</button>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRMADO ===== -->
+  <div id="s-confirmado" class="screen">
+    <div class="scroll" style="align-items:center;justify-content:center;text-align:center;gap:16px;padding:40px 24px;">
+      <div style="width:80px;height:80px;background:rgba(201,168,76,0.1);border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;">✓</div>
+      <div>
+        <div style="font-size:22px;font-weight:700;color:var(--gold);">Agendado!</div>
+        <div style="font-size:14px;color:var(--muted);margin-top:6px;">Seu horário foi confirmado com sucesso.</div>
+      </div>
+      <div class="card" style="width:100%;text-align:left;">
+        <div class="col" style="gap:8px;font-size:14px;">
+          <div class="row-between"><span style="color:var(--muted);">Barbeiro</span><span>Marcos Ferreira</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Serviço</span><span>Corte Masculino</span></div>
+          <div class="row-between"><span style="color:var(--muted);">Data</span><span>27/06/2026 · 14:30</span></div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);">Você receberá um lembrete 24h antes. 🔔</div>
+      <div style="font-size:13px;color:var(--gold);">+40 pontos adicionados ao seu saldo!</div>
+      <button class="btn-gold" style="width:100%;" onclick="goto('s-home')">Voltar ao início</button>
+    </div>
+  </div>
+
+  <!-- ===== HISTÓRICO ===== -->
+  <div id="s-historico" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Histórico de cortes</div>
+      <div></div>
+    </div>
+    <div class="scroll">
+      <div style="font-size:13px;color:var(--muted);">12 atendimentos realizados</div>
+      <div id="hist-list"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="goto('s-home')"><i class="ti ti-home"></i><span>Início</span></button>
+      <button class="nav-item" onclick="goto('s-agendar')"><i class="ti ti-calendar-plus"></i><span>Agendar</span></button>
+      <button class="nav-item active" onclick="goto('s-historico')"><i class="ti ti-history"></i><span>Histórico</span></button>
+      <button class="nav-item" onclick="goto('s-sorteio')"><i class="ti ti-trophy"></i><span>Sorteio</span></button>
+      <button class="nav-item" onclick="goto('s-perfil')"><i class="ti ti-user"></i><span>Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ===== AVALIAÇÃO ===== -->
+  <div id="s-avaliacao" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-historico')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Avaliar atendimento</div>
+      <div></div>
+    </div>
+    <div class="scroll" style="align-items:center;text-align:center;gap:16px;padding-top:24px;">
+      <div class="avatar" style="width:64px;height:64px;font-size:24px;">MF</div>
+      <div>
+        <div style="font-weight:600;font-size:16px;">Marcos Ferreira</div>
+        <div style="font-size:13px;color:var(--muted);">Corte Masculino · 15/06/2026</div>
+      </div>
+      <div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Como foi o atendimento?</div>
+        <div id="star-rating" style="font-size:38px;cursor:pointer;letter-spacing:4px;">
+          <span onclick="setStar(1)">★</span><span onclick="setStar(2)">★</span><span onclick="setStar(3)">★</span><span onclick="setStar(4)">★</span><span onclick="setStar(5)">★</span>
+        </div>
+      </div>
+      <div style="width:100%;" class="input-group">
+        <label>Comentário (opcional)</label>
+        <textarea class="input-field" rows="4" placeholder="Conte como foi sua experiência..." style="resize:none;"></textarea>
+      </div>
+      <button class="btn-gold" style="width:100%;" onclick="alert('Avaliação enviada! Obrigado.')">Enviar avaliação</button>
+    </div>
+  </div>
+
+  <!-- ===== SORTEIO ===== -->
+  <div id="s-sorteio" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Sorteios</div>
+      <div></div>
+    </div>
+    <div class="scroll">
+      <div class="raffle-card">
+        <div style="text-align:center;padding:8px 0;">
+          <div style="font-size:40px;margin-bottom:8px;">🏆</div>
+          <div style="font-weight:700;font-size:18px;">Voucher R$ 50 + Kit Produtos</div>
+          <div style="font-size:12px;color:var(--muted);margin:8px 0;">
+            Data do sorteio: <strong style="color:var(--gold);">30/06/2026</strong>
+          </div>
+          <span class="badge badge-gold">Você está participando!</span>
+        </div>
+        <div class="divider" style="margin:16px 0;"></div>
+        <div style="font-size:13px;color:var(--muted);">
+          <div style="margin-bottom:6px;font-weight:600;color:var(--white);">Regras:</div>
+          <div>• Todos os clientes cadastrados participam</div>
+          <div>• Será sorteado 1 vencedor automaticamente</div>
+          <div>• O vencedor será notificado por push e e-mail</div>
+          <div>• Resultado publicado no app às 18h do dia do sorteio</div>
+        </div>
+        <div class="divider" style="margin:16px 0;"></div>
+        <div style="text-align:center;font-size:13px;color:var(--muted);">
+          Participantes inscritos: <strong style="color:var(--gold);">247 clientes</strong>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Sorteios anteriores</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div style="font-size:14px;font-weight:600;">Corte Grátis</div>
+                <div style="font-size:12px;color:var(--muted);">15/05/2026 · Vencedor: Pedro M.</div>
+              </div>
+              <span class="badge badge-muted">Encerrado</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div style="font-size:14px;font-weight:600;">Boné + Camiseta</div>
+                <div style="font-size:12px;color:var(--muted);">01/05/2026 · Vencedor: Ana L.</div>
+              </div>
+              <span class="badge badge-muted">Encerrado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="goto('s-home')"><i class="ti ti-home"></i><span>Início</span></button>
+      <button class="nav-item" onclick="goto('s-agendar')"><i class="ti ti-calendar-plus"></i><span>Agendar</span></button>
+      <button class="nav-item" onclick="goto('s-historico')"><i class="ti ti-history"></i><span>Histórico</span></button>
+      <button class="nav-item active" onclick="goto('s-sorteio')"><i class="ti ti-trophy"></i><span>Sorteio</span></button>
+      <button class="nav-item" onclick="goto('s-perfil')"><i class="ti ti-user"></i><span>Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ===== PERFIL ===== -->
+  <div id="s-perfil" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Meu perfil</div>
+      <i class="ti ti-settings topbar-icon" aria-hidden="true"></i>
+    </div>
+    <div class="scroll">
+      <div class="card" style="text-align:center;padding:24px 16px;">
+        <div class="avatar" style="width:72px;height:72px;font-size:26px;margin:0 auto 12px;">JS</div>
+        <div style="font-size:18px;font-weight:700;">João da Silva</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px;">joao@email.com · (31) 9 9999-1234</div>
+        <div class="divider-gold"></div>
+        <div style="display:flex;justify-content:center;gap:24px;padding-top:4px;">
+          <div><div style="font-size:20px;font-weight:700;color:var(--gold);">12</div><div style="font-size:11px;color:var(--muted);">Cortes</div></div>
+          <div><div style="font-size:20px;font-weight:700;color:var(--gold);">720</div><div style="font-size:11px;color:var(--muted);">Pontos</div></div>
+          <div><div style="font-size:20px;font-weight:700;color:var(--gold);">4.9</div><div style="font-size:11px;color:var(--muted);">Avaliação</div></div>
+        </div>
+      </div>
+
+      <div class="section-title">Configurações</div>
+      <div class="card" style="padding:8px 0;">
+        <div onclick="goto('s-notifs')" style="padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--dark-border);">
+          <div class="row" style="gap:12px;"><i class="ti ti-bell" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i><span style="font-size:14px;">Notificações</span></div>
+          <i class="ti ti-chevron-right" style="color:var(--muted);" aria-hidden="true"></i>
+        </div>
+        <div onclick="alert('Modo escuro ativado!')" style="padding:12px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid var(--dark-border);">
+          <div class="row" style="gap:12px;"><i class="ti ti-moon" style="color:var(--gold);font-size:18px;" aria-hidden="true"></i><span style="font-size:14px;">Tema escuro</span></div>
+          <div class="toggle on" onclick="event.stopPropagation();this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+        </div>
+        <div onclick="goto('s-login')" style="padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:12px;">
+          <i class="ti ti-logout" style="color:var(--danger);font-size:18px;" aria-hidden="true"></i><span style="font-size:14px;color:var(--danger);">Sair da conta</span>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="goto('s-home')"><i class="ti ti-home"></i><span>Início</span></button>
+      <button class="nav-item" onclick="goto('s-agendar')"><i class="ti ti-calendar-plus"></i><span>Agendar</span></button>
+      <button class="nav-item" onclick="goto('s-historico')"><i class="ti ti-history"></i><span>Histórico</span></button>
+      <button class="nav-item" onclick="goto('s-sorteio')"><i class="ti ti-trophy"></i><span>Sorteio</span></button>
+      <button class="nav-item active" onclick="goto('s-perfil')"><i class="ti ti-user"></i><span>Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ===== NOTIFICAÇÕES ===== -->
+  <div id="s-notifs" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Notificações</div>
+      <div></div>
+    </div>
+    <div class="scroll">
+      <div id="notif-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== SERVIÇO DETALHE ===== -->
+  <div id="s-servico-detalhe" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Detalhe do serviço</div>
+      <div></div>
+    </div>
+    <div class="scroll">
+      <div style="background:var(--dark-card2);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;font-size:64px;">💈</div>
+      <div>
+        <div style="font-size:22px;font-weight:700;">Corte Masculino</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+          <span style="font-size:24px;font-weight:700;color:var(--gold);">R$ 40,00</span>
+          <span class="badge badge-muted">30 min</span>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;color:var(--muted);line-height:1.7;">
+          Corte masculino completo com tesoura e/ou máquina, lavagem, finalização e modelagem. Inclui consulta de estilo personalizada com o barbeiro para o melhor resultado para o seu tipo de cabelo.
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-bottom:10px;">Barbeiros disponíveis hoje</div>
+        <div class="row" style="gap:10px;">
+          <div style="text-align:center;">
+            <div class="avatar" style="width:44px;height:44px;margin:0 auto 4px;">MF</div>
+            <div style="font-size:11px;">Marcos</div>
+            <span class="badge badge-success" style="font-size:10px;">Livre</span>
+          </div>
+          <div style="text-align:center;">
+            <div class="avatar" style="width:44px;height:44px;margin:0 auto 4px;background:#1a3a5a;">RL</div>
+            <div style="font-size:11px;">Rafael</div>
+            <span class="badge badge-danger" style="font-size:10px;">Ocupado</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-gold" onclick="goto('s-agendar')">Agendar este serviço</button>
+    </div>
+  </div>
+
+  <!-- ===== AREA BARBEIRO ===== -->
+  <div id="s-barbeiro" class="screen">
+    <div class="topbar">
+      <div class="logo-text" style="font-size:15px;"><span>AGENDA</span> BARBER · Barbeiro</div>
+      <div class="avatar" style="width:30px;height:30px;font-size:12px;">MF</div>
+    </div>
+    <div class="scroll">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-val">8</div><div class="stat-label">Hoje</div></div>
+        <div class="stat-card"><div class="stat-val">4.9</div><div class="stat-label">Avaliação</div></div>
+        <div class="stat-card"><div class="stat-val">R$420</div><div class="stat-label">Faturado hoje</div></div>
+        <div class="stat-card"><div class="stat-val">127</div><div class="stat-label">Total de clientes</div></div>
+      </div>
+      <div class="section-title">Agenda de hoje — 25/06/2026</div>
+      <div id="barber-agenda" class="card" style="padding:8px;"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item active"><i class="ti ti-calendar"></i><span>Agenda</span></button>
+      <button class="nav-item"><i class="ti ti-star"></i><span>Avaliações</span></button>
+      <button class="nav-item" onclick="goto('s-login')"><i class="ti ti-logout"></i><span>Sair</span></button>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN DASHBOARD ===== -->
+  <div id="s-admin" class="screen">
+    <div class="topbar">
+      <div class="logo-text" style="font-size:14px;"><span>AGENDA</span> BARBER · Admin</div>
+      <i class="ti ti-bell topbar-icon" aria-label="Notificações"></i>
+    </div>
+    <div class="tab-bar">
+      <div class="tab active" onclick="adminTab(this,'a-dash')">Dashboard</div>
+      <div class="tab" onclick="adminTab(this,'a-clientes')">Clientes</div>
+      <div class="tab" onclick="adminTab(this,'a-barbeiros')">Barbeiros</div>
+      <div class="tab" onclick="adminTab(this,'a-sorteio')">Sorteios</div>
+    </div>
+
+    <div id="a-dash" class="scroll">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-val">R$4.280</div><div class="stat-label">Faturamento junho</div></div>
+        <div class="stat-card"><div class="stat-val">89</div><div class="stat-label">Agendamentos mês</div></div>
+        <div class="stat-card"><div class="stat-val">3</div><div class="stat-label">Barbeiros ativos</div></div>
+        <div class="stat-card"><div class="stat-val">247</div><div class="stat-label">Clientes cadastrados</div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Faturamento semanal</div>
+        <div class="chart-bars" id="admin-chart"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;">
+          <span style="font-size:10px;color:var(--muted);">Seg</span>
+          <span style="font-size:10px;color:var(--muted);">Ter</span>
+          <span style="font-size:10px;color:var(--muted);">Qua</span>
+          <span style="font-size:10px;color:var(--muted);">Qui</span>
+          <span style="font-size:10px;color:var(--muted);">Sex</span>
+          <span style="font-size:10px;color:var(--muted);">Sáb</span>
+          <span style="font-size:10px;color:var(--muted);">Dom</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-outline" style="font-size:13px;padding:10px;" onclick="alert('Exportando PDF...')">
+          <i class="ti ti-file-type-pdf" aria-hidden="true"></i> Exportar PDF
+        </button>
+        <button class="btn-outline" style="font-size:13px;padding:10px;" onclick="alert('Exportando Excel...')">
+          <i class="ti ti-table" aria-hidden="true"></i> Excel
+        </button>
+      </div>
+      <div>
+        <div class="section-title">Ações rápidas</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+          <button class="btn-outline" style="font-size:12px;padding:10px;" onclick="goto('s-admin');adminTab(document.querySelector('.tab:nth-child(4)'), 'a-sorteio')">
+            <i class="ti ti-trophy" aria-hidden="true"></i> Novo sorteio
+          </button>
+          <button class="btn-outline" style="font-size:12px;padding:10px;" onclick="alert('Criar promoção')">
+            <i class="ti ti-discount" aria-hidden="true"></i> Nova promo
+          </button>
+          <button class="btn-outline" style="font-size:12px;padding:10px;" onclick="alert('Criar cupom')">
+            <i class="ti ti-tag" aria-hidden="true"></i> Novo cupom
+          </button>
+          <button class="btn-outline" style="font-size:12px;padding:10px;" onclick="alert('Configurar horários')">
+            <i class="ti ti-clock" aria-hidden="true"></i> Horários
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="a-clientes" class="scroll" style="display:none;">
+      <div style="display:flex;gap:8px;margin-bottom:4px;">
+        <input class="input-field" placeholder="Buscar cliente..." style="flex:1;padding:9px 12px;">
+        <button class="btn-sm"><i class="ti ti-search" aria-hidden="true"></i></button>
+      </div>
+      <div id="admin-clientes-list"></div>
+    </div>
+
+    <div id="a-barbeiros" class="scroll" style="display:none;">
+      <div id="admin-barb-list"></div>
+      <button class="btn-gold">+ Adicionar barbeiro</button>
+    </div>
+
+    <div id="a-sorteio" class="scroll" style="display:none;">
+      <div class="raffle-card">
+        <div style="font-weight:700;font-size:16px;margin-bottom:12px;">Criar novo sorteio</div>
+        <div class="col" style="gap:10px;">
+          <div class="input-group"><label>Prêmio</label><input class="input-field" placeholder="Ex: Corte grátis, Voucher R$50..."></div>
+          <div class="input-group"><label>Data do sorteio</label><input class="input-field" type="date" style="color-scheme:dark;"></div>
+          <div class="switch-row">
+            <span style="font-size:14px;">Somente clientes que compareceram</span>
+            <div class="toggle" onclick="this.classList.toggle('on')"><div class="toggle-knob"></div></div>
+          </div>
+          <button class="btn-gold" onclick="alert('Sorteio criado! 247 participantes inscritos.')">Criar sorteio</button>
+        </div>
+      </div>
+      <div class="section-title">Realizar sorteio ativo</div>
+      <div class="card" style="text-align:center;gap:12px;display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:14px;">Sorteio: <strong style="color:var(--gold);">Voucher R$50 + Kit</strong></div>
+        <div style="font-size:13px;color:var(--muted);">247 participantes</div>
+        <button class="btn-gold" id="btn-sortear" onclick="doRaffle()">🎲 Realizar sorteio</button>
+        <div id="raffle-result" style="font-size:18px;font-weight:700;color:var(--gold);min-height:28px;"></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-item active"><i class="ti ti-layout-dashboard"></i><span>Admin</span></button>
+      <button class="nav-item" onclick="goto('s-home')"><i class="ti ti-user"></i><span>Cliente</span></button>
+      <button class="nav-item" onclick="goto('s-barbeiro')"><i class="ti ti-scissors"></i><span>Barbeiro</span></button>
+      <button class="nav-item" onclick="goto('s-login')"><i class="ti ti-logout"></i><span>Sair</span></button>
+    </div>
+  </div>
+
+  <!-- ===== REMARCAR ===== -->
+  <div id="s-remarcar" class="screen">
+    <div class="topbar">
+      <button class="topbar-back" onclick="goto('s-home')"><i class="ti ti-arrow-left"></i></button>
+      <div class="topbar-title">Remarcar agendamento</div>
+      <div></div>
+    </div>
+    <div class="scroll" style="gap:16px;">
+      <div class="card" style="border-color:var(--gold-dark);">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:4px;">Agendamento atual</div>
+        <div style="font-weight:600;">Corte Masculino · Marcos Ferreira</div>
+        <div style="font-size:13px;color:var(--muted);">27/06/2026 às 14:30</div>
+      </div>
+      <div class="section-title">Nova data e horário</div>
+      <div class="time-grid">
+        <div class="time-slot busy">09:00</div>
+        <div class="time-slot avail" onclick="selTime(this)">10:00</div>
+        <div class="time-slot avail selected" onclick="selTime(this)">11:30</div>
+        <div class="time-slot avail" onclick="selTime(this)">14:00</div>
+        <div class="time-slot avail" onclick="selTime(this)">16:00</div>
+        <div class="time-slot avail" onclick="selTime(this)">17:00</div>
+      </div>
+      <button class="btn-gold" onclick="alert('Agendamento remarcado para 28/06 às 11:30!');goto('s-home')">Confirmar remarcação</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const screens = {};
+document.querySelectorAll('.screen').forEach(s => screens[s.id] = s);
+
+function goto(id) {
+  Object.values(screens).forEach(s => s.classList.remove('active'));
+  if (screens[id]) {
+    screens[id].classList.add('active');
+    screens[id].querySelector('.scroll')?.scrollTo(0,0);
+  }
+}
+
+let loginMode = 'cliente';
+function setMode(m) {
+  loginMode = m;
+  document.querySelectorAll('.mode-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['cliente','barbeiro','admin'][i] === m);
+  });
+}
+
+function doLogin() {
+  if (loginMode === 'admin') goto('s-admin');
+  else if (loginMode === 'barbeiro') goto('s-barbeiro');
+  else goto('s-home');
+}
+
+function selectChip(el, groupId) {
+  document.getElementById(groupId).querySelectorAll('.selector-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectBarber(el) {
+  document.getElementById('barb-selector').querySelectorAll('.card').forEach(c => c.style.borderColor = '');
+  el.style.borderColor = 'var(--gold)';
+}
+
+function selTime(el) {
+  if (el.classList.contains('busy')) return;
+  el.closest('.time-grid').querySelectorAll('.time-slot').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function setStar(n) {
+  const stars = document.querySelectorAll('#star-rating span');
+  stars.forEach((s,i) => s.style.color = i < n ? 'var(--gold)' : 'var(--dark-border)');
+}
+
+// Build calendar
+(function buildCal() {
+  const cal = document.getElementById('cal');
+  if (!cal) return;
+  const days = [' ',' ',' ',' ','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'];
+  days.forEach((d,i) => {
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    el.textContent = d;
+    if (d === '25') el.classList.add('today');
+    else if (d && +d > 25) el.classList.add('avail');
+    else if (d && +d <= 24) el.classList.add('disabled');
+    if (d === '27') { el.classList.add('selected'); el.classList.remove('avail'); }
+    if (el.classList.contains('avail')) {
+      el.onclick = function() {
+        cal.querySelectorAll('.cal-day').forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+      };
+    }
+    cal.appendChild(el);
+  });
+})();
+
+// Histórico
+(function buildHistorico() {
+  const list = document.getElementById('hist-list');
+  if (!list) return;
+  const items = [
+    {data:'15/06/2026',serv:'Corte + Barba',barb:'Marcos Ferreira',val:'R$65',stars:5},
+    {data:'01/06/2026',serv:'Corte Masculino',barb:'Rafael Lima',val:'R$40',stars:4},
+    {data:'18/05/2026',serv:'Pigmentação',barb:'Marcos Ferreira',val:'R$70',stars:5},
+    {data:'05/05/2026',serv:'Barba',barb:'Rafael Lima',val:'R$30',stars:4},
+  ];
+  items.forEach(it => {
+    list.innerHTML += `<div class="card" style="margin-bottom:10px;">
+      <div class="row-between">
+        <div class="col">
+          <div style="font-weight:600;font-size:14px;">${it.serv}</div>
+          <div style="font-size:12px;color:var(--muted);">${it.barb} · ${it.data}</div>
+          <div class="stars" style="font-size:12px;">${'★'.repeat(it.stars)}${'☆'.repeat(5-it.stars)}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+          <span style="font-weight:700;color:var(--gold);">${it.val}</span>
+          <button class="btn-sm" onclick="goto('s-avaliacao')" style="font-size:11px;padding:5px 10px;">Avaliar</button>
+        </div>
+      </div>
+    </div>`;
+  });
+})();
+
+// Notificações
+(function buildNotifs() {
+  const list = document.getElementById('notif-list');
+  if (!list) return;
+  const notifs = [
+    {icon:'ti-calendar-check',title:'Agendamento confirmado',body:'Corte Masculino · 27/06 às 14:30',time:'Agora',new:true},
+    {icon:'ti-bell',title:'Lembrete: amanhã você tem horário',body:'Corte + Barba · 27/06 às 14:30 com Marcos',time:'1h atrás',new:true},
+    {icon:'ti-trophy',title:'Sorteio em 5 dias!',body:'Voucher R$50 + Kit Produtos · 30/06',time:'2h atrás',new:false},
+    {icon:'ti-discount',title:'Nova promoção: Corte + Barba por R$49,90',body:'Válido até 30/06. Use o cupom COMBO30',time:'Ontem',new:false},
+    {icon:'ti-gift',title:'Feliz aniversário, João! 🎂',body:'Ganhe 20% de desconto no seu próximo corte!',time:'3 dias atrás',new:false},
+  ];
+  notifs.forEach(n => {
+    list.innerHTML += `<div class="card" style="margin-bottom:8px;${n.new?'border-left:2px solid var(--gold);':''}">
+      <div class="row">
+        <i class="ti ${n.icon}" style="color:var(--gold);font-size:20px;flex-shrink:0;" aria-hidden="true"></i>
+        <div class="col" style="flex:1;">
+          <div style="font-size:14px;font-weight:600;">${n.title}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${n.body}</div>
+          <div style="font-size:11px;color:var(--dark-border);margin-top:3px;">${n.time}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+})();
+
+// Admin chart
+(function buildChart() {
+  const container = document.getElementById('admin-chart');
+  if (!container) return;
+  const vals = [480,320,560,440,710,850,290];
+  const max = 850;
+  vals.forEach(v => {
+    const bar = document.createElement('div');
+    bar.className = 'chart-bar';
+    bar.innerHTML = `<div class="chart-fill" style="height:${Math.round(v/max*100)}%;"></div>`;
+    container.appendChild(bar);
+  });
+})();
+
+// Admin clientes
+(function buildAdminClientes() {
+  const list = document.getElementById('admin-clientes-list');
+  if (!list) return;
+  const cl = [
+    {nome:'João da Silva',tel:'(31) 9 9999-1234',ags:12,pts:720},
+    {nome:'Pedro Mendes',tel:'(31) 9 8888-5678',ags:8,pts:450},
+    {nome:'Ana Lima',tel:'(31) 9 7777-9012',ags:5,pts:280},
+    {nome:'Carlos Souza',tel:'(31) 9 6666-3456',ags:3,pts:140},
+  ];
+  cl.forEach(c => {
+    list.innerHTML += `<div class="card" style="margin-bottom:8px;">
+      <div class="row-between">
+        <div class="row">
+          <div class="avatar" style="width:38px;height:38px;font-size:14px;">${c.nome.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+          <div class="col"><div style="font-size:14px;font-weight:600;">${c.nome}</div><div style="font-size:12px;color:var(--muted);">${c.tel}</div></div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13px;font-weight:600;">${c.ags} cortes</div>
+          <div style="font-size:11px;color:var(--gold);">${c.pts} pts</div>
+        </div>
+      </div>
+    </div>`;
+  });
+})();
+
+// Admin barbeiros
+(function buildAdminBarb() {
+  const list = document.getElementById('admin-barb-list');
+  if (!list) return;
+  const barbs = [
+    {nome:'Marcos Ferreira',rating:4.9,ag:8,status:'Disponível'},
+    {nome:'Rafael Lima',rating:4.7,ag:6,status:'Em atendimento'},
+    {nome:'Lucas Costa',rating:4.8,ag:7,status:'Disponível'},
+  ];
+  barbs.forEach(b => {
+    list.innerHTML += `<div class="card" style="margin-bottom:8px;">
+      <div class="row-between">
+        <div class="row">
+          <div class="avatar" style="width:42px;height:42px;font-size:15px;">${b.nome.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>
+          <div class="col">
+            <div style="font-size:14px;font-weight:600;">${b.nome}</div>
+            <div class="stars" style="font-size:12px;">★ ${b.rating} · ${b.ag} hoje</div>
+          </div>
+        </div>
+        <span class="badge ${b.status==='Disponível'?'badge-success':'badge-gold'}">${b.status}</span>
+      </div>
+    </div>`;
+  });
+})();
+
+// Barber agenda
+(function buildBarberAgenda() {
+  const el = document.getElementById('barber-agenda');
+  if (!el) return;
+  const ag = [
+    {h:'09:00',cl:'Pedro Mendes',srv:'Corte + Barba',status:'concluido'},
+    {h:'10:00',cl:'Ana Lima',srv:'Sobrancelha',status:'concluido'},
+    {h:'11:00',cl:'Carlos Souza',srv:'Corte Masculino',status:'em-atendimento'},
+    {h:'14:30',cl:'João da Silva',srv:'Corte Masculino',status:'agendado'},
+    {h:'15:30',cl:'Bruno Oliveira',srv:'Pigmentação',status:'agendado'},
+    {h:'16:30',cl:'Diego Ramos',srv:'Barba',status:'agendado'},
+  ];
+  ag.forEach(a => {
+    el.innerHTML += `<div class="timeline-item">
+      <div class="timeline-dot" style="${a.status==='concluido'?'background:var(--success)':a.status==='em-atendimento'?'background:var(--gold)':''}"></div>
+      <div style="flex:1;">
+        <div class="row-between">
+          <div>
+            <div style="font-size:13px;font-weight:600;">${a.h} · ${a.cl}</div>
+            <div style="font-size:12px;color:var(--muted);">${a.srv}</div>
+          </div>
+          <span class="badge ${a.status==='concluido'?'badge-success':a.status==='em-atendimento'?'badge-gold':'badge-muted'}">${a.status==='concluido'?'Concluído':a.status==='em-atendimento'?'Em andamento':'Agendado'}</span>
+        </div>
+        ${a.status==='agendado'?`<div style="display:flex;gap:6px;margin-top:6px;"><button class="btn-sm" style="font-size:11px;padding:5px 10px;" onclick="alert('Atendimento concluído!')">Concluir</button><button class="btn-danger-sm" style="font-size:11px;" onclick="alert('Cancelar?')">Cancelar</button></div>`:''}
+      </div>
+    </div>`;
+  });
+})();
+
+// Admin tabs
+function adminTab(el, tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['a-dash','a-clientes','a-barbeiros','a-sorteio'].forEach(id => {
+    const el2 = document.getElementById(id);
+    if (el2) el2.style.display = id === tabId ? 'flex' : 'none';
+  });
+}
+
+// Raffle
+function doRaffle() {
+  const btn = document.getElementById('btn-sortear');
+  const result = document.getElementById('raffle-result');
+  const names = ['João da Silva','Pedro Mendes','Ana Lima','Carlos Souza','Bruno Oliveira','Diego Ramos','Fernanda Costa'];
+  btn.disabled = true;
+  btn.textContent = '🎲 Sorteando...';
+  result.innerHTML = '<span class="spinner">⏳</span>';
+  let i = 0;
+  const interval = setInterval(() => {
+    result.textContent = names[Math.floor(Math.random()*names.length)];
+    i++;
+    if (i > 14) {
+      clearInterval(interval);
+      const winner = names[Math.floor(Math.random()*names.length)];
+      result.innerHTML = `🏆 ${winner}`;
+      btn.disabled = false;
+      btn.textContent = '🎲 Realizar sorteio';
+      setTimeout(() => alert(`Vencedor: ${winner}\nNotificação enviada por push e e-mail!`), 200);
+    }
+  }, 120);
+}
+</script>
